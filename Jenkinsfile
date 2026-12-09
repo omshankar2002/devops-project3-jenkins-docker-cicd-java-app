@@ -18,20 +18,26 @@ pipeline {
             }
         }
 
-        stage('Maven Build') {
-            steps {
-                echo 'Building Java application...'
-                sh 'mvn clean package -DskipTests'
-            }
-        }
+        
+	stage('Maven Build') {
+    	   steps {
+        	dir('hello-world') {
+            	echo 'Building Java application...'
+            	sh 'mvn clean package -DskipTests'
+        	}
+   	  }
+	}
 
-        stage('Docker Build') {
-            steps {
-                echo 'Building Docker image...'
-                sh 'docker build -t $DOCKER_IMAGE:$BUILD_NUMBER .'
-                sh 'docker tag $DOCKER_IMAGE:$BUILD_NUMBER $DOCKER_IMAGE:latest'
-            }
-        }
+	stage('Docker Build') {
+    	    steps {
+        	dir('hello-world') {
+            	echo 'Building Docker image...'
+            	sh 'docker build -t $DOCKER_IMAGE:$BUILD_NUMBER .'
+            	sh 'docker tag $DOCKER_IMAGE:$BUILD_NUMBER $DOCKER_IMAGE:latest'
+        	}
+    	  }
+	}
+
 
         stage('Docker Hub Push') {
             steps {
