@@ -1,0 +1,7 @@
+**/target/
+*.war
+*.class
+*.log
+pom.xml.backup
+.idea/
+.vscode/
