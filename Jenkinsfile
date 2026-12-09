@@ -65,7 +65,7 @@ pipeline {
             steps {
                 sshagent(credentials: ['docker-host-ssh-key']) {
                     sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@15.207.222.186 "
+                        ssh -o StrictHostKeyChecking=no ubuntu@172.31.14.79 "
                             docker pull $DOCKER_IMAGE:latest &&
                             (docker rm -f $CONTAINER_NAME || true) &&
                             docker run -d \
