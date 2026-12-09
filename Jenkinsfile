@@ -58,20 +58,28 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                sh '''
-                    docker rm -f $CONTAINER_NAME || true
+        
+stage('Deploy') {
+    steps {
+        sshagent(credentials: ['docker-host-ssh-key']) {
+            sh '''
+                ssh -o StrictHostKeyChecking=no ubuntu@15.207.222.186 "
+                    docker pull omshankar2002/java-webapp:latest &&
+                    docker rm -f java-webapp || true
+                "
 
+                ssh -o StrictHostKeyChecking=no ubuntu@15.207.222.186 "
                     docker run -d \
-                        --name $CONTAINER_NAME \
-                        --restart unless-stopped \
-                        -p $APP_PORT:8080 \
-                        $DOCKER_IMAGE:latest
-                '''
-            }
+                    --name java-webapp \
+                    --restart unless-stopped \
+                    -p 8080:8080 \
+                    omshankar2002/java-webapp:latest
+                "
+            '''
         }
     }
+}
+
 
     post {
         success {
