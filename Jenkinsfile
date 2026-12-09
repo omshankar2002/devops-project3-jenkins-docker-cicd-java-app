@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/java-webapp"
+        DOCKER_IMAGE = "omshankar2002/java-webapp"
         CONTAINER_NAME = "java-webapp"
         APP_PORT = "8080"
         DOCKER_CREDENTIALS = "dockerhub-credentials"
